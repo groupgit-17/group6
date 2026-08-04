@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChainHope - Cryptocurrency Donation & Tracking Platform</title>
+  <meta name="description" content="Nền tảng quyên góp từ thiện bằng tiền mã hóa minh bạch dựa trên công nghệ Blockchain. ChainHope Crypto Donation and Tracking Platform.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Canvas-Confetti for success effect -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- HEADER & NAVIGATION -->
+  <header>
+    <a href="#home" class="logo">
+      <div class="logo-emblem">
+        <span>C</span><span>H</span>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">ChainHope</span>
+        <span class="logo-subtitle">Blockchain Philanthropy</span>
+      </div>
+    </a>
+    
+    <nav>
+      <ul>
+        <li><a href="#home" class="active" data-translate="navHome">Trang chủ</a></li>
+        <li><a href="#charities" data-translate="navCharities">Tổ chức từ thiện</a></li>
+        <li><a href="#donate" data-translate="navDonate">Quyên góp</a></li>
+        <li><a href="#explorer" data-translate="navExplorer">Sổ cái Blockchain</a></li>
+        <li><a href="#dashboard" data-translate="navDashboard">Bảng điều khiển</a></li>
+      </ul>
+    </nav>
+    
+    <div class="nav-actions">
+      <button id="btn-lang-switch">EN</button>
+      <button class="btn-wallet-conn">
+        <i class="fas fa-wallet"></i> <span data-translate="btnConnectWallet">Kết nối ví</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW PORTAL -->
+  <main>
+    
+    <!-- 1. HOME SECTION -->
+    <div id="home" class="page-section active">
+      
+      <!-- HERO AREA -->
+      <section class="hero-section">
+        <div class="content-container hero-grid">
+          <div class="hero-left">
+            <h1 data-translate="heroTitle">Minh Bạch Hóa Từ Thiện Bằng Blockchain</h1>
+            <p data-translate="heroSubtitle">Nền tảng quyên góp tiền mã hóa an toàn, minh bạch, giúp bạn theo dõi từng đồng coin của mình được sử dụng như thế nào đến tay người nhận.</p>
+            
+            <div class="hero-bullets">
+              <div class="bullet-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Hỗ trợ hơn 5+ loại tiền mã hóa phổ biến (BTC, ETH, SOL...)</span>
+              </div>
+              <div class="bullet-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Tự động xuất biên lai khấu trừ thuế kỹ thuật số</span>
+              </div>
+              <div class="bullet-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Sổ cái Blockchain minh bạch, công khai lộ trình phân bổ</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#charities" class="primary-btn" data-translate="navCharities">Tổ chức từ thiện</a>
+              <a href="#explorer" class="secondary-btn" data-translate="btnExploreLedger">Xem sổ cái giao dịch</a>
+            </div>
+          </div>
+          
+          <div class="hero-right">
+            <!-- Widget Slot on Home page -->
+            <div id="hero-widget-slot"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS SECTION -->
+      <section class="home-stats-section">
+        <div class="content-container home-stats-grid">
+          <div class="home-stat-item">
+            <h3 id="stat-total-donated-num">$0</h3>
+            <p data-translate="statTotalDonated">Tổng quyên góp</p>
+          </div>
+          <div class="home-stat-item">
+            <h3 id="stat-charities-num">0</h3>
+            <p data-translate="statActiveCharities">Tổ chức đối tác</p>
+          </div>
+          <div class="home-stat-item">
+            <h3>5+</h3>
+            <p data-translate="statSupportedCoins">Đồng coin hỗ trợ</p>
+          </div>
+          <div class="home-stat-item">
+            <h3 id="stat-tx-num">0</h3>
+            <p data-translate="statTxCount">Tổng giao dịch</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED CAMPAIGNS -->
+      <section class="content-container">
+        <div class="section-header" style="text-align: center; margin: 0 auto 50px auto;">
+          <h2 data-translate="sectionCampaignsTitle">Chiến dịch nổi bật</h2>
+          <p data-translate="sectionCampaignsSub">Quyên góp cho các quỹ cứu trợ khẩn cấp bằng tiền mã hóa và theo dõi lộ trình phân bổ dòng tiền.</p>
+        </div>
+        <div id="featured-campaigns-grid" class="charity-grid">
+          <!-- Renders dynamically -->
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how-it-works-section">
+        <div class="content-container">
+          <div class="section-header" style="text-align: center; margin: 0 auto 50px auto;">
+            <h2 data-translate="sectionHowItWorksTitle">Hệ thống hoạt động thế nào?</h2>
+          </div>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-search"></i></div>
+              <h4 data-translate="step1Title">1. Chọn Chiến dịch</h4>
+              <p data-translate="step1Desc">Tìm kiếm và lựa chọn tổ chức từ thiện hoặc chiến dịch cứu trợ bạn muốn hỗ trợ.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-wallet"></i></div>
+              <h4 data-translate="step2Title">2. Kết nối & Gửi Crypto</h4>
+              <p data-translate="step2Desc">Kết nối ví cá nhân (MetaMask, Phantom...) và chuyển tiền an toàn qua hợp đồng thông minh.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-file-invoice-dollar"></i></div>
+              <h4 data-translate="step3Title">3. Nhận Biên lai Thuế</h4>
+              <p data-translate="step3Desc">Hệ thống tự động ký và xuất biên lai giảm trừ thuế điện tử chứa mã giao dịch chuỗi khối.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-route"></i></div>
+              <h4 data-translate="step4Title">4. Theo dõi Phân bổ</h4>
+              <p data-translate="step4Desc">Theo dõi số tiền của bạn được chuyển đổi và phân bổ cụ thể vào những hạng mục thực tế nào.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 2. CHARITIES SECTION -->
+    <div id="charities" class="page-section">
+      <section class="content-container charity-registry-section">
+        <div class="section-header">
+          <h2 data-translate="navCharities">Tổ chức từ thiện</h2>
+        </div>
+        
+        <!-- Filters and Search -->
+        <div class="charity-filters-row">
+          <div class="category-tabs">
+            <button class="category-tab active" data-category="all" data-translate="charityCategoryAll">Tất cả các quỹ</button>
+            <button class="category-tab" data-category="disaster" data-translate="charityCategoryDisaster">Cứu trợ thiên tai</button>
+            <button class="category-tab" data-category="environment" data-translate="charityCategoryEnvironment">Môi trường & Trồng rừng</button>
+            <button class="category-tab" data-category="health" data-translate="charityCategoryHealth">Y tế & Chăm sóc sức khỏe</button>
+            <button class="category-tab" data-category="education" data-translate="charityCategoryEducation">Giáo dục & Công nghệ</button>
+            <button class="category-tab" data-category="human_rights" data-translate="charityCategoryHumanRights">Quyền con người & Cựu binh</button>
+            <button class="category-tab" data-category="arts" data-translate="charityCategoryArts">Nghệ thuật & Di sản</button>
+          </div>
+          
+          <div class="search-bar-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="charity-search" data-translate="charitySearchPlaceholder" placeholder="Tìm kiếm tổ chức hoặc chiến dịch...">
+          </div>
+        </div>
+
+        <!-- Charities Grid -->
+        <div id="charity-cards-grid" class="charity-grid">
+          <!-- Renders dynamically -->
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. DONATE SECTION (Standalone Widget Page) -->
+    <div id="donate" class="page-section">
+      <section class="content-container" style="background-color: var(--bg-gray); border-bottom: 1px solid var(--border-color);">
+        <div class="section-header" style="text-align: center; margin: 0 auto 40px auto;">
+          <h2 data-translate="donateTitle">Cổng quyên góp tiền mã hóa</h2>
+        </div>
+        
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <!-- Widget Slot on Donate page -->
+          <div id="donate-widget-slot"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. BLOCKCHAIN EXPLORER SECTION -->
+    <div id="explorer" class="page-section">
+      <section class="content-container explorer-section">
+        <div class="section-header">
+          <h2 data-translate="explorerTitle">Blockchain Ledger (Sổ cái minh bạch)</h2>
+          <p data-translate="explorerSubtitle">Toàn bộ các khoản đóng góp được ghi nhận công khai, không thể sửa xóa trên mạng lưới chuỗi khối.</p>
+        </div>
+
+        <div class="explorer-panel">
+          <!-- Search input -->
+          <div class="search-bar-wrapper" style="max-width: none; margin-bottom: 25px; position: relative;">
+            <i class="fas fa-search" style="left: 20px;"></i>
+            <input type="text" id="explorer-search-input" data-translate="explorerSearchPlaceholder" placeholder="Tìm kiếm theo mã TxHash hoặc địa chỉ ví..." class="search-input-big">
+          </div>
+
+          <!-- Interactive Live Tracker Panel -->
+          <div id="live-tracker-panel" class="dash-panel" style="display: none; margin-bottom: 25px; padding: 25px; border: 1px solid var(--border-color); border-radius: 12px; background: white; transition: all 0.3s ease;">
+            <!-- Renders dynamically in JS -->
+          </div>
+
+          <!-- Ledger Table -->
+          <div class="table-container">
+            <table class="explorer-table">
+              <thead>
+                <tr>
+                  <th data-translate="tblTxHash">Mã TxHash</th>
+                  <th data-translate="tblTime">Thời gian</th>
+                  <th data-translate="tblDonor">Ví gửi</th>
+                  <th data-translate="tblRecipient">Tổ chức nhận</th>
+                  <th data-translate="tblAmount">Số tiền</th>
+                  <th data-translate="tblStatus">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-ledger-rows">
+                <!-- Renders dynamically -->
+              </tbody>
+            </table>
+        </div>
+
+        <!-- Academic & Technical specs -->
+        <div class="dash-panel" style="margin-top: 30px; border-color: rgba(197, 168, 128, 0.25);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+              <h3 style="font-size: 1.15rem; color: var(--primary); font-family: var(--font-heading); margin-bottom: 5px;"><i class="fas fa-file-shield icon-margin" style="color: var(--accent-gold);"></i> Verified Smart Contract Audit</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">Mã nguồn hợp đồng thông minh ChainHope đã được kiểm định an toàn chuỗi khối bởi CertiK.</p>
+            </div>
+            <button class="secondary-btn" onclick="document.getElementById('contract-code-modal').style.display='flex'" style="padding: 10px 18px; font-size: 0.8rem; border-color: var(--accent-gold); color: var(--primary); text-transform: uppercase; font-weight: 600;">
+              <i class="fas fa-code icon-margin"></i> Xem Smart Contract
+            </button>
+          </div>
+          <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.82rem; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <div>
+              <strong>Contract Address:</strong><br>
+              <code style="color: var(--primary); font-family: monospace; font-size: 0.78rem;">0x113f3d9b9ab251427c71727b9b0fcb62476c2b50</code>
+            </div>
+            <div>
+              <strong>Chainlink Oracle:</strong><br>
+              <code style="color: var(--primary); font-family: monospace; font-size: 0.78rem;">ETH / USD Feed (Mainnet)</code>
+            </div>
+            <div>
+              <strong>Audit Hash (CertiK):</strong><br>
+              <code style="color: var(--success); font-family: monospace; font-size: 0.78rem;">✓ certik-sha256-4mycity9b9ab251</code>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- 5. ANALYTICS / DASHBOARD SECTION -->
+    <div id="dashboard" class="page-section">
+      <section class="content-container">
+        
+        <div class="dashboard-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 20px; margin-bottom: 25px;">
+          <div>
+            <h2 data-translate="dashTitle" style="margin-bottom: 5px;">Bảng điều khiển & Phân tích tác động</h2>
+            <p style="opacity: 0.7; margin: 0; font-size: 0.9rem;" data-translate="dashSubtitle">Dành cho Tổ chức từ thiện để quản lý chiến dịch và Nhà tài trợ để xem tác động xã hội.</p>
+          </div>
+        </div>
+
+        <!-- Role Tabs Bar Selector -->
+        <div class="dashboard-role-tabs-bar" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px;">
+          <button class="role-tab active" data-role="transparency">
+            <i class="fas fa-chart-pie icon-margin"></i> <span data-translate="dashRoleTransparency">Bảng Công khai</span>
+          </button>
+          <button class="role-tab" data-role="donor">
+            <i class="fas fa-user-circle icon-margin"></i> <span data-translate="dashRoleDonor">Nhà hảo tâm</span>
+          </button>
+          <button class="role-tab" data-role="charity">
+            <i class="fas fa-building icon-margin"></i> <span data-translate="dashRoleCharity">Tổ chức Từ thiện</span>
+          </button>
+          <button class="role-tab" data-role="beneficiary">
+            <i class="fas fa-hand-holding-heart icon-margin"></i> <span data-translate="dashRoleBeneficiary">Người thụ hưởng</span>
+          </button>
+          <button class="role-tab" data-role="admin">
+            <i class="fas fa-user-shield icon-margin"></i> <span data-translate="dashRoleAdmin">Quản trị viên</span>
+          </button>
+        </div>
+
+        <!-- Dashboard content rendering container -->
+        <div id="dashboard-content-area">
+          <!-- Renders dynamically (Donor vs Charity dashboards) -->
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+  <!-- SHARED DONATION WIDGET TEMPLATE (Hidden originally in DOM, moved via JS routing) -->
+  <div style="display: none;">
+    <div id="shared-donation-widget" class="tgb-widget-card">
+      
+      <!-- Tabs (The Giving Block style) -->
+      <div class="widget-header-tabs">
+        <div class="widget-tab active" data-tab="crypto"><i class="fa-solid fa-coins icon-margin"></i> Crypto</div>
+        <div class="widget-tab widget-tab-disabled">Stock</div>
+        <div class="widget-tab widget-tab-disabled">DAF</div>
+      </div>
+
+      <div class="widget-body">
+        
+        <!-- Step 1: Select Charity -->
+        <div class="widget-form-step active" id="w-step-1">
+          <div class="widget-step-title" data-translate="donateStep1">Chọn dự án</div>
+          <div class="widget-form-group">
+            <label for="donate-campaign-select" data-translate="donateSelectCampaign">Chọn chiến dịch muốn quyên góp</label>
+            <select id="donate-campaign-select" style="margin-top: 5px;">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Step 2: Amount & Info -->
+        <div class="widget-form-step" id="w-step-2">
+          <div class="widget-step-title" data-translate="donateStep2">Thông tin quyên góp</div>
+          
+          <div class="widget-amount-row">
+            <div class="widget-form-group">
+              <label for="donate-coin-amount" data-translate="donateAmount">Số lượng quyên góp</label>
+              <input type="number" id="donate-coin-amount" step="any" min="0" placeholder="0.00" value="0.1">
+            </div>
+            <div class="widget-form-group">
+              <label for="donate-coin-select" data-translate="donateSelectCoin">Chọn loại coin</label>
+              <select id="donate-coin-select">
+                <option value="ETH">ETH</option>
+                <option value="BTC">BTC</option>
+                <option value="SOL">SOL</option>
+                <option value="USDT">USDT</option>
+                <option value="USDC">USDC</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="widget-amount-usd-label">
+            <span data-translate="donateUSDValue">Giá trị quy đổi</span>: <span id="donate-usd-value">$0.00</span>
+          </div>
+
+          <!-- Faucet display -->
+          <div class="widget-wallet-bal" id="widget-wallet-balance" style="display: none;">
+            <span><span data-translate="walletBalance">Số dư ví</span>: <strong id="widget-wallet-balance-num">0.00</strong></span>
+            <button class="widget-faucet-btn" id="btn-widget-faucet"><i class="fas fa-faucet icon-margin"></i>Faucet</button>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="donate-donor-name" data-translate="donateDonorName">Tên nhà hảo tâm (ẩn danh nếu để trống)</label>
+            <input type="text" id="donate-donor-name" placeholder="John Doe">
+          </div>
+
+          <div class="widget-form-group">
+            <label for="donate-donor-email" data-translate="donateDonorEmail">Email nhận biên lai thuế</label>
+            <input type="email" id="donate-donor-email" placeholder="email@example.com" required>
+          </div>
+        </div>
+
+        <!-- Step 3: Checkout Summary -->
+        <div class="widget-form-step" id="w-step-3">
+          <div class="widget-step-title" data-translate="donateStep3">Thanh toán ví Web3</div>
+          <div id="payment-summary-box" class="widget-summary-box">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Widget Footer Navigation Buttons -->
+      <div class="widget-footer">
+        <button class="secondary-btn" id="btn-wizard-prev" onclick="app.wizardPrev()" style="display: none; padding: 12px 16px;">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <button class="primary-btn" id="btn-wizard-next" onclick="app.wizardNext()">
+          <span data-translate="btnNext">Tiếp tục</span> <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+        </button>
+        <button class="primary-btn" id="btn-wizard-pay" onclick="app.executeDonation()" style="display: none; background-color: var(--success); color: white;">
+          <i class="fas fa-lock icon-margin"></i> <span data-translate="btnConfirmDonation">Quyên góp</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- MODALS PORTAL -->
+  
+  <!-- 1. Wallet Connect Modal -->
+  <div class="modal-overlay" id="wallet-modal">
+    <div class="modal-content">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body">
+        <h2 data-translate="btnConnectWallet" style="text-align: center; margin-bottom: 5px;">Kết nối ví</h2>
+        <p style="text-align: center; opacity: 0.7; font-size: 0.9rem; margin-bottom: 20px;">Chọn ví mã hóa của bạn để kết nối với nền tảng</p>
+        
+        <div class="wallet-select-list">
+          <div class="wallet-select-item" data-wallet="metamask">
+            <span>MetaMask</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">EVM (ETH, USDC)</span>
+          </div>
+          
+          <div class="wallet-select-item" data-wallet="phantom">
+            <span>Phantom</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Solana (SOL)</span>
+          </div>
+
+          <div class="wallet-select-item" data-wallet="trustwallet">
+            <span>Trust Wallet</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Multi-chain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Charity Details Modal -->
+  <div class="modal-overlay" id="charity-detail-modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body" id="charity-detail-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Launch New Campaign Modal -->
+  <div class="modal-overlay" id="campaign-modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body">
+        <h2 data-translate="btnCreateCampaign">Tạo chiến dịch mới</h2>
+        <form id="campaign-form" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+          
+          <div class="widget-form-group">
+            <label for="new-camp-title-vi">Tên chiến dịch (Tiếng Việt) *</label>
+            <input type="text" id="new-camp-title-vi" placeholder="Ví dụ: Cứu trợ lũ lụt..." required>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="new-camp-title-en">Campaign Name (English) *</label>
+            <input type="text" id="new-camp-title-en" placeholder="E.g., Flood Relief..." required>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="widget-form-group">
+              <label for="new-camp-target" data-translate="lblCampaignTarget">Mục tiêu (USD)</label>
+              <input type="number" id="new-camp-target" value="20000" min="1">
+            </div>
+            <div class="widget-form-group">
+              <label for="new-camp-category" data-translate="lblCampaignCategory">Danh mục</label>
+              <select id="new-camp-category">
+                <option value="disaster">Disaster Relief</option>
+                <option value="environment">Environment</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="new-camp-wallet" data-translate="lblCampaignWallet">Địa chỉ ví nhận quyên góp *</label>
+            <input type="text" id="new-camp-wallet" placeholder="0x..." required>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="new-camp-desc-vi" data-translate="lblCampaignDesc">Mô tả chiến dịch (Tiếng Việt)</label>
+            <textarea id="new-camp-desc-vi" rows="3" placeholder="Mô tả chiến dịch..."></textarea>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="new-camp-desc-en">Detailed Description (English)</label>
+            <textarea id="new-camp-desc-en" rows="3" placeholder="Campaign description..."></textarea>
+          </div>
+
+          <div style="text-align: right; margin-top: 15px;">
+            <button type="submit" class="primary-btn" data-translate="btnSaveCampaign">Công bố chiến dịch</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Web3 Donation Confirmation Modal (Simulated blockchain confirmations) -->
+  <div class="modal-overlay" id="tx-confirm-modal" style="pointer-events: none;">
+    <div class="modal-content" style="max-width: 440px; pointer-events: auto;">
+      <div class="modal-body">
+        
+        <!-- Loading Block Confirmations -->
+        <div id="tx-loading-view" class="spinner-container">
+          <div class="spin-circle"></div>
+          <h2 id="tx-confirm-title" data-translate="txConfirmingTitle" style="margin-bottom: 0;">Đang xác thực giao dịch...</h2>
+          <div style="font-size: 1.4rem; font-weight: 800; color: var(--primary);">
+            Confirmations: <span id="tx-confirm-progress">0/3</span>
+          </div>
+          <p id="tx-confirm-desc" style="opacity: 0.8; font-size: 0.9rem; line-height: 1.4; text-align: center; max-width: 90%;" data-translate="txConfirmingDesc">
+            Đang gửi giao dịch lên mạng lưới blockchain giả lập. Vui lòng ký trên cửa sổ ví của bạn.
+          </p>
+        </div>
+
+        <!-- Success View -->
+        <div id="tx-success-view" class="widget-success-box" style="display: none;">
+          <div class="widget-success-icon"><i class="fas fa-check"></i></div>
+          <h2 data-translate="txSuccessTitle" style="margin-bottom: 0;">Quyên góp thành công!</h2>
+          <p data-translate="txSuccessDesc" style="opacity: 0.8; font-size: 0.9rem; line-height: 1.4;">
+            Giao dịch đã được ghi nhận vào khối. Bạn có thể theo dõi hành trình dòng tiền ngay bây giờ.
+          </p>
+          
+          <div class="widget-summary-box" style="text-align: left; width: 100%; word-break: break-all;">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;" data-translate="txHashLabel">Mã băm giao dịch (TxHash)</div>
+            <code id="success-tx-hash" style="color: var(--primary); font-size: 0.82rem; font-family: monospace;">0x...</code>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 15px;">
+            <button class="primary-btn" id="btn-track-tx-act" data-translate="btnTrackTransaction">Theo dõi dòng tiền</button>
+            <button class="secondary-btn" id="btn-download-receipt-act" data-translate="btnDownloadReceipt">Tải biên lai thuế (PDF)</button>
+            <button class="secondary-btn" onclick="document.getElementById('tx-confirm-modal').style.display='none'" style="border-color: var(--border-color); color: var(--text-dark);">
+              <span data-translate="btnBack">Quay lại</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Transaction Detail Inspector Modal (With flow tracking) -->
+  <div class="modal-overlay" id="tx-detail-modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body" id="tx-detail-modal-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Smart Contract Code Viewer Modal -->
+  <div class="modal-overlay" id="contract-code-modal">
+    <div class="modal-content" style="max-width: 650px;">
+      <i class="fas fa-times close-modal" onclick="document.getElementById('contract-code-modal').style.display='none'"></i>
+      <div class="modal-body" style="padding: 30px 25px;">
+        <h2 style="margin-top: 0; color: var(--primary); font-family: var(--font-heading); display:flex; align-items:center; gap: 8px;">
+          <i class="fas fa-code" style="color: var(--accent-gold);"></i>
+          <span>ChainHopeDonation.sol</span>
+        </h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+          Hợp đồng thông minh Ethereum được viết bằng ngôn ngữ Solidity để lưu trữ chiến dịch và phân phối trực tiếp tiền quyên góp đến ví của các tổ chức thụ hưởng.
+        </p>
+        
+        <div style="background-color: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 15px; max-height: 380px; overflow-y: auto; font-family: monospace; font-size: 0.78rem; line-height: 1.5; color: #0f172a; text-align: left; white-space: pre;">
+<span style="color: #64748b;">// SPDX-License-Identifier: MIT</span>
+<span style="color: #113f3d; font-weight: 700;">pragma solidity</span> ^0.8.20;
+
+<span style="color: #0066cc; font-weight: 700;">import</span> <span style="color: #c5a880;">"@openzeppelin/contracts/access/Ownable.sol"</span>;
+<span style="color: #0066cc; font-weight: 700;">import</span> <span style="color: #c5a880;">"@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol"</span>;
+
+<span style="color: #113f3d; font-weight: 700;">contract</span> <span style="color: var(--primary);">ChainHopeDonation</span> <span style="color: #113f3d; font-weight: 700;">is</span> Ownable {
+    <span style="color: #113f3d; font-weight: 700;">struct</span> <span style="color: #0066cc; font-weight: 700;">Campaign</span> {
+        <span style="color: #113f3d; font-weight: 700;">address payable</span> charityWallet;
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> targetUSD;
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> raisedUSD;
+        <span style="color: #113f3d; font-weight: 700;">bool</span> active;
+    }
+    
+    <span style="color: #113f3d; font-weight: 700;">mapping</span>(<span style="color: #113f3d; font-weight: 700;">string</span> => Campaign) <span style="color: #0066cc; font-weight: 700;">public</span> campaigns;
+    <span style="color: var(--primary); font-weight: 700;">AggregatorV3Interface</span> <span style="color: #0066cc; font-weight: 700;">internal</span> ethPriceFeed;
+
+    <span style="color: #113f3d; font-weight: 700;">event</span> <span style="color: var(--primary); font-weight: 700;">DonationReceived</span>(
+        <span style="color: #113f3d; font-weight: 700;">string</span> campaignId, 
+        <span style="color: #113f3d; font-weight: 700;">address indexed</span> donor, 
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> amountCrypto, 
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> amountUSD
+    );
+    
+    <span style="color: #113f3d; font-weight: 700;">constructor</span>(<span style="color: #113f3d; font-weight: 700;">address</span> _priceFeed) <span style="color: var(--primary); font-weight: 700;">Ownable</span>(msg.sender) {
+        ethPriceFeed = AggregatorV3Interface(_priceFeed);
+    }
+    
+    <span style="color: #113f3d; font-weight: 700;">function</span> <span style="color: #0066cc; font-weight: 700;">donate</span>(<span style="color: #113f3d; font-weight: 700;">string memory</span> _campaignId) <span style="color: #0066cc; font-weight: 700;">external payable</span> {
+        Campaign <span style="color: #113f3d; font-weight: 700;">storage</span> campaign = campaigns[_campaignId];
+        <span style="color: #0066cc; font-weight: 700;">require</span>(campaign.active, <span style="color: #c5a880;">"Campaign is not active"</span>);
+        <span style="color: #0066cc; font-weight: 700;">require</span>(msg.value > 0, <span style="color: #c5a880;">"Donation must be greater than 0"</span>);
+        
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> usdValue = getUSDValue(msg.value);
+        campaign.raisedUSD += usdValue;
+        campaign.charityWallet.transfer(msg.value);
+        
+        <span style="color: #0066cc; font-weight: 700;">emit</span> DonationReceived(_campaignId, msg.sender, msg.value, usdValue);
+    }
+}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Organization Disbursement Form Modal -->
+  <div class="modal-overlay" id="disburse-modal">
+    <div class="modal-content" style="max-width: 500px;">
+      <i class="fas fa-times close-modal" onclick="document.getElementById('disburse-modal').style.display='none'"></i>
+      <div class="modal-body" style="padding: 25px;">
+        <h2 style="margin-top: 0; color: var(--bg-navy); display:flex; align-items:center; gap:8px;"><i class="fas fa-coins" style="color:var(--primary);"></i> Giải ngân quỹ quyên góp</h2>
+        <form id="disburse-form" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+          <input type="hidden" id="disburse-tx-hash">
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Mã giao dịch (TxHash)</label>
+            <code id="disburse-tx-hash-display" style="font-size: 0.82rem; color: var(--primary); word-break:break-all;">0x...</code>
+          </div>
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Số tiền giải ngân (USD)</label>
+            <span id="disburse-amount-display" style="font-weight: 700; color: var(--success); font-size: 1.1rem;">$0.00</span>
+          </div>
+          <div>
+            <label for="disburse-desc" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Nội dung giải ngân chi tiêu</label>
+            <textarea id="disburse-desc" rows="3" placeholder="Ví dụ: Mua 10 thiết bị lọc nước công nghiệp RO cho học sinh tiểu học..." required style="width: 100%; border: 1px solid var(--border-color); padding: 8px; border-radius: 6px; font-family: inherit; font-size: 0.9rem;"></textarea>
+          </div>
+          <div>
+            <label for="disburse-report" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Tài liệu báo cáo tài chính đính kèm</label>
+            <select id="disburse-report" style="width: 100%; border: 1px solid var(--border-color); padding: 8px; border-radius: 6px; font-size: 0.9rem;">
+              <option value="reports/disbursement_report_yagi.pdf">disbursement_report_yagi.pdf (Hóa đơn mua lương thực bão Yagi)</option>
+              <option value="reports/reforestation_billing_aug2026.pdf">reforestation_billing_aug2026.pdf (Hóa đơn mua hạt giống Tây Nguyên)</option>
+              <option value="reports/dienbien_water_audit.pdf">dienbien_water_audit.pdf (Biên bản nghiệm thu giếng khoan Điện Biên)</option>
+              <option value="reports/hospice_invoice_july.pdf">hospice_invoice_july.pdf (Hóa đơn viện phí nhi khoa ForgetMeNot)</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-btn" style="width: 100%; margin-top: 10px;">Xác nhận Giải ngân & Tải Báo cáo</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Beneficiary Proof Confirmation Modal -->
+  <div class="modal-overlay" id="beneficiary-proof-modal">
+    <div class="modal-content" style="max-width: 500px;">
+      <i class="fas fa-times close-modal" onclick="document.getElementById('beneficiary-proof-modal').style.display='none'"></i>
+      <div class="modal-body" style="padding: 25px;">
+        <h2 style="margin-top: 0; color: var(--bg-navy); display:flex; align-items:center; gap:8px;"><i class="fas fa-hand-holding-heart" style="color:var(--primary);"></i> Xác nhận hỗ trợ & Minh chứng</h2>
+        <form id="beneficiary-proof-form" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+          <input type="hidden" id="proof-tx-hash">
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Mã giao dịch nhận tiền</label>
+            <code id="proof-tx-hash-display" style="font-size: 0.82rem; color: var(--primary); word-break:break-all;">0x...</code>
+          </div>
+          <div>
+            <label style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Số tiền nhận được (USD)</label>
+            <span id="proof-amount-display" style="font-weight: 700; color: var(--success); font-size: 1.1rem;">$0.00</span>
+          </div>
+          <div>
+            <label for="proof-comments" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Ý kiến phản hồi / Lời cảm ơn của người nhận</label>
+            <textarea id="proof-comments" rows="3" placeholder="Ví dụ: Chúng tôi xác nhận đã nhận đủ số vật phẩm hỗ trợ. Chân thành cảm ơn các nhà hảo tâm..." required style="width: 100%; border: 1px solid var(--border-color); padding: 8px; border-radius: 6px; font-family: inherit; font-size: 0.9rem;"></textarea>
+          </div>
+          <div>
+            <label for="proof-photo" style="font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; display: block;">Hình ảnh minh chứng thực tế</label>
+            <select id="proof-photo" style="width: 100%; border: 1px solid var(--border-color); padding: 8px; border-radius: 6px; font-size: 0.9rem;">
+              <option value="images/disaster.jpg">Ảnh cứu trợ bão lũ (disaster.jpg)</option>
+              <option value="images/reforestation.png">Ảnh trồng rừng Tây Nguyên (reforestation.png)</option>
+              <option value="images/clean_water.png">Ảnh giếng nước Điện Biên (clean_water.png)</option>
+              <option value="images/education.jpg">Ảnh trao học bổng Web3 (education.jpg)</option>
+              <option value="images/wildlife.jpg">Ảnh tê tê được thả rừng (wildlife.jpg)</option>
+              <option value="images/hospice.jpg">Ảnh chăm sóc đặc biệt (hospice.jpg)</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-btn" style="width: 100%; margin-top: 10px;">Xác nhận Nhận hỗ trợ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/explorer.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

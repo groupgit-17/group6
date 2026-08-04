@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GROUP 6 - Cryptocurrency Donation & Tracking Platform</title>
+  <meta name="description" content="A transparent crypto donation and tracking platform built on blockchain technology. GROUP 6 Crypto Donation and Tracking Platform.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Chart.js for analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Canvas-Confetti for success effect -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- GLOBAL AUTHENTICATION GATE -->
+  <div id="global-login-gate">
+    <!-- Auth Login Portal (rendered when logged out) -->
+    <div id="auth-portal-section" class="dash-panel" style="max-width: 500px; margin: 80px auto; border-color: rgba(197, 168, 128, 0.25);">
+      <!-- Branded Logo Header -->
+      <div style="text-align: center; margin-bottom: 25px;">
+        <div class="logo-emblem" style="margin: 0 auto 10px auto; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; background: var(--accent-gold); color: var(--primary); border-radius: 50%; font-size: 1.8rem; font-weight: 800; box-shadow: 0 4px 15px rgba(197, 168, 128, 0.4);">
+          <span>C</span><span>H</span>
+        </div>
+        <h1 style="color: var(--primary); font-family: var(--font-heading); font-size: 1.8rem; margin: 0;">GROUP 6</h1>
+        <p style="color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 4px 0 0 0;">Blockchain Philanthropy Portal</p>
+      </div>
+      <h2 style="margin-top: 0; color: var(--primary); font-family: var(--font-heading); text-align: center; font-size: 1.15rem; border-bottom: 1.5px solid var(--border-color); padding-bottom: 12px; margin-bottom: 20px;" data-translate="authLoginTitle">Multi-role Login Portal</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 25px;">Enter credentials to assign your dashboard role access.</p>
+      
+      <form id="auth-login-form" style="display: flex; flex-direction: column; gap: 15px;">
+        <div class="widget-form-group">
+          <label for="auth-input-email" data-translate="authEnterEmail">Enter your email address</label>
+          <input type="email" id="auth-input-email" placeholder="email@chainhope.org" required style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+        </div>
+        
+        <div class="widget-form-group">
+          <label for="auth-input-password" data-translate="authEnterPassword">Enter password (Default: 123456)</label>
+          <input type="password" id="auth-input-password" placeholder="••••••" required style="width: 100%; padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+        </div>
+        
+        
+        
+        <div id="auth-error-msg" style="display: none; color: var(--danger); font-size: 0.82rem; font-weight: 600; text-align: center;" data-translate="authError">
+          Email or password is incorrect!
+        </div>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+          <button type="submit" class="primary-btn" style="width: 100%; text-transform: uppercase;" data-translate="authBtnLogin">Login</button>
+          <button type="button" id="btn-login-anon" class="secondary-btn" style="width: 100%; text-transform: uppercase;" data-translate="authBtnAnon">Donate Anonymously</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="app-container" style="display: none;">
+    <!-- HEADER & NAVIGATION -->
+    <header>
+    <a href="#home" class="logo">
+      <div class="logo-emblem">
+        <span>C</span><span>H</span>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">GROUP 6</span>
+        <span class="logo-subtitle">Blockchain Philanthropy</span>
+      </div>
+    </a>
+    
+    <nav>
+      <ul>
+        <li><a href="#home" class="active" data-translate="navHome">Home</a></li>
+        <li><a href="#charities" data-translate="navCharities">Charities</a></li>
+        <li><a href="#donate" data-translate="navDonate">Donate</a></li>
+        <li><a href="#explorer" data-translate="navExplorer">Ledger Explorer</a></li>
+        <li><a href="#dashboard" data-translate="navDashboard">Dashboard</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button id="btn-lang-switch">EN</button>
+      <span id="user-status-display" style="display: none; font-size: 0.85rem; color: var(--accent-gold); font-weight: 600; margin-right: 10px;"></span>
+      <button class="btn-wallet-conn">
+        <i class="fas fa-wallet"></i> <span data-translate="btnConnectWallet">Connect Wallet</span>
+      </button>
+      <button id="btn-header-logout" class="secondary-btn" style="display: none; padding: 6px 12px; font-size: 0.75rem; border-color: var(--danger); color: var(--danger); text-transform: uppercase;">
+        <i class="fas fa-sign-out-alt"></i> <span data-translate="authBtnLogout">Log Out</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW PORTAL -->
+  <main>
+    
+    <!-- 1. HOME SECTION -->
+    <div id="home" class="page-section active">
+      
+      <!-- HERO AREA -->
+      <section class="hero-section">
+        <div class="hero-bg-decor" aria-hidden="true">
+          <svg class="hero-globe-svg" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="300" cy="300" r="220" fill="none" stroke="rgba(197,168,128,0.18)" stroke-width="1"/>
+            <circle cx="300" cy="300" r="170" fill="none" stroke="rgba(197,168,128,0.14)" stroke-width="1"/>
+            <ellipse cx="300" cy="300" rx="220" ry="80" fill="none" stroke="rgba(197,168,128,0.14)" stroke-width="1"/>
+            <ellipse cx="300" cy="300" rx="220" ry="140" fill="none" stroke="rgba(197,168,128,0.1)" stroke-width="1"/>
+            <g stroke="rgba(197,168,128,0.5)" stroke-width="1.4">
+              <line x1="120" y1="180" x2="230" y2="240"/>
+              <line x1="230" y1="240" x2="360" y2="190"/>
+              <line x1="360" y1="190" x2="470" y2="260"/>
+              <line x1="230" y1="240" x2="260" y2="360"/>
+              <line x1="260" y1="360" x2="400" y2="400"/>
+              <line x1="360" y1="190" x2="400" y2="400"/>
+            </g>
+            <g fill="#c5a880">
+              <circle cx="120" cy="180" r="5"/>
+              <circle cx="230" cy="240" r="6"/>
+              <circle cx="360" cy="190" r="5"/>
+              <circle cx="470" cy="260" r="6"/>
+              <circle cx="260" cy="360" r="5"/>
+              <circle cx="400" cy="400" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="content-container hero-grid">
+          <div class="hero-left">
+            <div class="hero-eyebrow"><i class="fas fa-shield-halved"></i> Blockchain-Verified Philanthropy</div>
+            <h1 data-translate="heroTitle">Transparency in Charity via Blockchain</h1>
+            <p data-translate="heroSubtitle">A secure, transparent cryptocurrency donation platform that helps you track how every single coin you donate is used to reach the final beneficiaries.</p>
+            
+            <div class="hero-bullets">
+              <div class="bullet-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Supports 5+ popular cryptocurrencies (BTC, ETH, SOL...)</span>
+              </div>
+              <div class="bullet-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Auto-generated digital tax receipt for donations</span>
+              </div>
+              <div class="bullet-item">
+                <i class="fas fa-check-circle"></i>
+                <span>Transparent blockchain ledger with allocation tracking</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+          <a href="#charities" class="primary-btn" data-translate="navCharities">Charities</a>
+          <a href="#explorer" class="secondary-btn" data-translate="btnExploreLedger">Explore Ledger</a>
+            </div>
+          </div>
+          
+          <div class="hero-right">
+            <div class="hero-widget-glow" aria-hidden="true"></div>
+            <!-- Widget Slot on Home page -->
+            <div id="hero-widget-slot"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STATS SECTION -->
+      <section class="home-stats-section">
+        <div class="content-container home-stats-grid">
+          <div class="home-stat-item">
+            <h3 id="stat-total-donated-num">$0</h3>
+            <p data-translate="statTotalDonated">Total Donated</p>
+          </div>
+          <div class="home-stat-item">
+            <h3 id="stat-charities-num">0</h3>
+            <p data-translate="statActiveCharities">Active Charities</p>
+          </div>
+          <div class="home-stat-item">
+            <h3>5+</h3>
+            <p data-translate="statSupportedCoins">Supported Coins</p>
+          </div>
+          <div class="home-stat-item">
+            <h3 id="stat-tx-num">0</h3>
+            <p data-translate="statTxCount">Total Transactions</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED CAMPAIGNS -->
+      <section class="content-container">
+        <div class="section-header" style="text-align: center; margin: 0 auto 50px auto;">
+          <h2 data-translate="sectionCampaignsTitle">Featured Campaigns</h2>
+          <p data-translate="sectionCampaignsSub">Donate to emergency relief campaigns using cryptocurrency and track their allocation pathways.</p>
+        </div>
+        <div id="featured-campaigns-grid" class="charity-grid">
+          <!-- Renders dynamically -->
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="how-it-works-section">
+        <div class="content-container">
+          <div class="section-header" style="text-align: center; margin: 0 auto 50px auto;">
+            <h2 data-translate="sectionHowItWorksTitle">How It Works</h2>
+          </div>
+          <div class="steps-grid">
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-search"></i></div>
+              <h4 data-translate="step1Title">1. Select Campaign</h4>
+              <p data-translate="step1Desc">Browse and select the charity organization or emergency campaign you wish to support.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-wallet"></i></div>
+              <h4 data-translate="step2Title">2. Connect & Send Crypto</h4>
+              <p data-translate="step2Desc">Connect your personal Web3 wallet (MetaMask, Phantom...) and send funds securely via smart contracts.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-file-invoice-dollar"></i></div>
+              <h4 data-translate="step3Title">3. Get Tax Receipt</h4>
+              <p data-translate="step3Desc">The system automatically signs and generates a tax-deductible digital receipt containing the transaction hash.</p>
+            </div>
+            <div class="step-item">
+              <div class="step-icon-circle"><i class="fas fa-route"></i></div>
+              <h4 data-translate="step4Title">4. Track Capital Allocation</h4>
+              <p data-translate="step4Desc">Track exactly how your donated cryptocurrency is converted to cash and allocated to real-world supplies.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 2. CHARITIES SECTION -->
+    <div id="charities" class="page-section">
+      <section class="content-container charity-registry-section">
+        <div class="section-header">
+          <h2 data-translate="navCharities">Charities</h2>
+        </div>
+        
+        <!-- Filters and Search -->
+        <div class="charity-filters-row">
+          <div class="category-tabs">
+            <button class="category-tab active" data-category="all" data-translate="charityCategoryAll">All Causes</button>
+            <button class="category-tab" data-category="disaster" data-translate="charityCategoryDisaster">Disaster Relief</button>
+            <button class="category-tab" data-category="environment" data-translate="charityCategoryEnvironment">Environment & Forestry</button>
+            <button class="category-tab" data-category="health" data-translate="charityCategoryHealth">Health & Healthcare</button>
+            <button class="category-tab" data-category="education" data-translate="charityCategoryEducation">Education & Tech</button>
+            <button class="category-tab" data-category="human_rights" data-translate="charityCategoryHumanRights">Human Rights & Veterans</button>
+            <button class="category-tab" data-category="arts" data-translate="charityCategoryArts">Arts & Heritage</button>
+          </div>
+          
+          <div class="search-bar-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="charity-search" data-translate="charitySearchPlaceholder" placeholder="Search charities or campaigns...">
+          </div>
+        </div>
+
+        <!-- Charities Grid -->
+        <div id="charity-cards-grid" class="charity-grid">
+          <!-- Renders dynamically -->
+        </div>
+
+        <!-- Academic & Technical specs -->
+        <div class="dash-panel" style="margin-top: 30px; border-color: rgba(197, 168, 128, 0.25);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+              <h3 style="font-size: 1.15rem; color: var(--primary); font-family: var(--font-heading); margin-bottom: 5px;"><i class="fas fa-file-shield icon-margin" style="color: var(--accent-gold);"></i> Verified Smart Contract Audit</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">The GROUP 6 smart contract source has been independently reviewed and audited by CertiK.</p>
+            </div>
+            <button class="secondary-btn" onclick="document.getElementById('contract-code-modal').style.display='flex'" style="padding: 10px 18px; font-size: 0.8rem; border-color: var(--accent-gold); color: var(--primary);">
+              <i class="fas fa-code icon-margin"></i> View Smart Contract
+            </button>
+          </div>
+          <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.82rem; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <div>
+              <strong>Contract Address:</strong><br>
+              <code style="color: var(--primary); font-family: monospace;">0x113f3d9b9ab251427c71727b9b0fcb62476c2b50</code>
+            </div>
+            <div>
+              <strong>Chainlink Oracle:</strong><br>
+              <code style="color: var(--primary); font-family: monospace;">ETH / USD Feed (Mainnet)</code>
+            </div>
+            <div>
+              <strong>Audit Hash (CertiK):</strong><br>
+              <code style="color: var(--success); font-family: monospace;">✓ certik-sha256-4mycity9b9ab251</code>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- 3. DONATE SECTION (Standalone Widget Page) -->
+    <div id="donate" class="page-section">
+      <section class="content-container" style="background-color: var(--bg-gray); border-bottom: 1px solid var(--border-color);">
+        <div class="section-header" style="text-align: center; margin: 0 auto 40px auto;">
+          <h2 data-translate="donateTitle">Crypto Donation Gateway</h2>
+        </div>
+        
+        <div style="display: flex; justify-content: center; align-items: center;">
+          <!-- Widget Slot on Donate page -->
+          <div id="donate-widget-slot"></div>
+        </div>
+
+
+
+        <!-- Academic & Technical specs -->
+        <div class="dash-panel" style="margin-top: 30px; border-color: rgba(197, 168, 128, 0.25);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+              <h3 style="font-size: 1.15rem; color: var(--primary); font-family: var(--font-heading); margin-bottom: 5px;"><i class="fas fa-file-shield icon-margin" style="color: var(--accent-gold);"></i> Verified Smart Contract Audit</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">The GROUP 6 smart contract source has been independently reviewed and audited by CertiK.</p>
+            </div>
+            <button class="secondary-btn" onclick="document.getElementById('contract-code-modal').style.display='flex'" style="padding: 10px 18px; font-size: 0.8rem; border-color: var(--accent-gold); color: var(--primary); text-transform: uppercase; font-weight: 600;">
+              <i class="fas fa-code icon-margin"></i> View Smart Contract
+            </button>
+          </div>
+          <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.82rem; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <div>
+              <strong>Contract Address:</strong><br>
+              <code style="color: var(--primary); font-family: monospace; font-size: 0.78rem;">0x113f3d9b9ab251427c71727b9b0fcb62476c2b50</code>
+            </div>
+            <div>
+              <strong>Chainlink Oracle:</strong><br>
+              <code style="color: var(--primary); font-family: monospace; font-size: 0.78rem;">ETH / USD Feed (Mainnet)</code>
+            </div>
+            <div>
+              <strong>Audit Hash (CertiK):</strong><br>
+              <code style="color: var(--success); font-family: monospace; font-size: 0.78rem;">✓ certik-sha256-4mycity9b9ab251</code>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- 4. BLOCKCHAIN EXPLORER SECTION -->
+    <div id="explorer" class="page-section">
+      <section class="content-container explorer-section">
+        <div class="section-header">
+          <h2 data-translate="explorerTitle">Blockchain Ledger (Transparent Registry)</h2>
+          <p data-translate="explorerSubtitle">All contributions are publicly recorded, immutable and verifiable on our simulated blockchain ledger.</p>
+        </div>
+
+        <div class="explorer-panel">
+          <!-- Search input -->
+          <div class="search-bar-wrapper" style="max-width: none; margin-bottom: 25px; position: relative;">
+            <i class="fas fa-search" style="left: 20px;"></i>
+            <input type="text" id="explorer-search-input" data-translate="explorerSearchPlaceholder" placeholder="Search by TxHash or wallet address..." class="search-input-big">
+          </div>
+
+          <!-- Ledger Table -->
+          <div class="table-container">
+            <table class="explorer-table">
+              <thead>
+                <tr>
+                  <th data-translate="tblTxHash">TxHash</th>
+                  <th data-translate="tblTime">Timestamp</th>
+                  <th data-translate="tblDonor">Sender Wallet</th>
+                  <th data-translate="tblRecipient">Recipient Charity</th>
+                  <th data-translate="tblAmount">Amount</th>
+                  <th data-translate="tblStatus">Status</th>
+                </tr>
+              </thead>
+              <tbody id="explorer-ledger-rows">
+                <!-- Renders dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Academic & Technical specs -->
+        <div class="dash-panel" style="margin-top: 30px; border-color: rgba(197, 168, 128, 0.25);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+            <div>
+              <h3 style="font-size: 1.15rem; color: var(--primary); font-family: var(--font-heading); margin-bottom: 5px;"><i class="fas fa-file-shield icon-margin" style="color: var(--accent-gold);"></i> Verified Smart Contract Audit</h3>
+              <p style="font-size: 0.88rem; color: var(--text-muted); margin: 0;">The GROUP 6 smart contract source has been independently reviewed and audited by CertiK.</p>
+            </div>
+            <button class="secondary-btn" onclick="document.getElementById('contract-code-modal').style.display='flex'" style="padding: 10px 18px; font-size: 0.8rem; border-color: var(--accent-gold); color: var(--primary);">
+              <i class="fas fa-code icon-margin"></i> View Smart Contract
+            </button>
+          </div>
+          <div style="margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; font-size: 0.82rem; border-top: 1px solid var(--border-color); padding-top: 15px;">
+            <div>
+              <strong>Contract Address:</strong><br>
+              <code style="color: var(--primary); font-family: monospace;">0x113f3d9b9ab251427c71727b9b0fcb62476c2b50</code>
+            </div>
+            <div>
+              <strong>Chainlink Oracle:</strong><br>
+              <code style="color: var(--primary); font-family: monospace;">ETH / USD Feed (Mainnet)</code>
+            </div>
+            <div>
+              <strong>Audit Hash (CertiK):</strong><br>
+              <code style="color: var(--success); font-family: monospace;">✓ certik-sha256-4mycity9b9ab251</code>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- 5. ANALYTICS / DASHBOARD SECTION -->
+    <div id="dashboard-section" class="page-section" data-section="dashboard">
+      <section class="content-container">
+        
+        <!-- Role Dashboard Section -->
+        <div id="role-dashboard-section">
+          <div class="dashboard-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+            <div>
+              <h2 id="role-dash-title" style="margin: 0; color: var(--primary); font-family: var(--font-heading); font-size: 1.6rem;">Dashboard</h2>
+              <p id="role-dash-subtitle" style="margin: 5px 0 0 0; font-size: 0.85rem; color: var(--text-muted);"></p>
+            </div>
+          </div>
+          
+          <!-- Render area for dashboard managers -->
+          <div id="dashboard-content-area"></div>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+  <!-- SHARED DONATION WIDGET TEMPLATE (Hidden originally in DOM, moved via JS routing) -->
+  <div style="display: none;">
+    <div id="shared-donation-widget" class="tgb-widget-card">
+      
+      <!-- Tabs (The Giving Block style) -->
+      <div class="widget-header-tabs">
+        <div class="widget-tab active" data-tab="crypto"><i class="fa-solid fa-coins icon-margin"></i> Crypto</div>
+        <div class="widget-tab widget-tab-disabled">Stock</div>
+        <div class="widget-tab widget-tab-disabled">DAF</div>
+      </div>
+
+      <div class="widget-body">
+        
+        <!-- Step 1: Select Charity -->
+        <div class="widget-form-step active" id="w-step-1">
+          <div class="widget-step-title" data-translate="donateStep1">Select Campaign</div>
+          <div class="widget-form-group">
+            <label for="donate-campaign-select" data-translate="donateSelectCampaign">Choose a campaign to support</label>
+            <select id="donate-campaign-select" style="margin-top: 5px;">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div id="donate-campaign-preview" style="margin-top: 15px;"></div>
+        </div>
+
+        <!-- Step 2: Amount & Info -->
+        <div class="widget-form-step" id="w-step-2">
+          <div class="widget-step-title" data-translate="donateStep2">Donation Details</div>
+          
+          <div class="widget-amount-row">
+            <div class="widget-form-group">
+              <label for="donate-coin-amount" data-translate="donateAmount">Donation Amount</label>
+              <input type="number" id="donate-coin-amount" step="any" min="0" placeholder="0.00" value="0.1">
+            </div>
+            <div class="widget-form-group">
+              <label for="donate-coin-select" data-translate="donateSelectCoin">Choose cryptocurrency</label>
+              <select id="donate-coin-select">
+                <option value="ETH">ETH</option>
+                <option value="BTC">BTC</option>
+                <option value="SOL">SOL</option>
+                <option value="USDT">USDT</option>
+                <option value="USDC">USDC</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="widget-amount-usd-label">
+            <span data-translate="donateUSDValue">USD Equivalent Value</span>: <span id="donate-usd-value">$0.00</span>
+          </div>
+
+          <!-- Faucet display -->
+          <div class="widget-wallet-bal" id="widget-wallet-balance" style="display: none;">
+            <span><span data-translate="walletBalance">Available Wallet Balance</span>: <strong id="widget-wallet-balance-num">0.00</strong></span>
+            <button class="widget-faucet-btn" id="btn-widget-faucet"><i class="fas fa-faucet icon-margin"></i>Faucet</button>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="donate-donor-name" data-translate="donateDonorName">Donor Name (leave blank to stay anonymous)</label>
+            <input type="text" id="donate-donor-name" placeholder="John Doe">
+          </div>
+
+          <div class="widget-form-group">
+            <label for="donate-donor-email" data-translate="donateDonorEmail">Email for Tax Receipt</label>
+            <input type="email" id="donate-donor-email" placeholder="email@example.com" required>
+          </div>
+
+          <div class="widget-form-group" style="margin-top: 10px;">
+            <label for="donate-donor-message">Support Message</label>
+            <textarea id="donate-donor-message" rows="2" placeholder="E.g. Stay strong, we stand with you!" style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color); font-family:var(--font-body);"></textarea>
+          </div>
+        </div>
+
+        <!-- Step 3: Checkout Summary -->
+        <div class="widget-form-step" id="w-step-3">
+          <div class="widget-step-title" data-translate="donateStep3">Web3 Wallet Pay</div>
+          <!-- Rendered dynamically -->
+        </div>
+
+      </div>
+
+      <!-- Widget Footer Navigation Buttons -->
+      <div class="widget-footer">
+        <button class="secondary-btn" id="btn-wizard-prev" onclick="app.wizardPrev()" style="display: none; padding: 12px 16px;">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <button class="primary-btn" id="btn-wizard-next" onclick="app.wizardNext()">
+          <span data-translate="btnNext">Next</span> <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+        </button>
+        <button class="primary-btn" id="btn-wizard-pay" onclick="app.executeDonation()" style="display: none; background-color: var(--success); color: white;">
+          <i class="fas fa-lock icon-margin"></i> <span data-translate="btnConfirmDonation">Confirm Coin Transfer</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- MODALS PORTAL -->
+  
+  <!-- 1. Wallet Connect Modal -->
+  <div class="modal-overlay" id="wallet-modal">
+    <div class="modal-content">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body">
+        <h2 data-translate="btnConnectWallet" style="text-align: center; margin-bottom: 5px;">Connect Wallet</h2>
+        <p style="text-align: center; opacity: 0.7; font-size: 0.9rem; margin-bottom: 20px;">Choose your crypto wallet to connect to the platform.</p>
+        
+        <div class="wallet-select-list">
+          <div class="wallet-select-item" data-wallet="metamask">
+            <span>MetaMask</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">EVM (ETH, USDC)</span>
+          </div>
+          
+          <div class="wallet-select-item" data-wallet="phantom">
+            <span>Phantom</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Solana (SOL)</span>
+          </div>
+
+          <div class="wallet-select-item" data-wallet="trustwallet">
+            <span>Trust Wallet</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">Multi-chain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Charity Details Modal -->
+  <div class="modal-overlay" id="charity-detail-modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body" id="charity-detail-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Launch New Campaign Modal -->
+  <div class="modal-overlay" id="campaign-modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body">
+        <h2 data-translate="btnCreateCampaign">Launch New Campaign</h2>
+        <form id="campaign-form" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+          
+          <div class="widget-form-group">
+            <label for="new-camp-title-vi">Campaign Name (Vietnamese) *</label>
+            <input type="text" id="new-camp-title-vi" placeholder="E.g.: Flood Relief..." required>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="new-camp-title-en">Campaign Name (English) *</label>
+            <input type="text" id="new-camp-title-en" placeholder="E.g., Flood Relief..." required>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="widget-form-group">
+              <label for="new-camp-target" data-translate="lblCampaignTarget">Target (USD)</label>
+              <input type="number" id="new-camp-target" value="20000" min="1">
+            </div>
+            <div class="widget-form-group">
+              <label for="new-camp-category" data-translate="lblCampaignCategory">Category</label>
+              <select id="new-camp-category">
+                <option value="disaster">Disaster Relief</option>
+                <option value="environment">Environment</option>
+                <option value="health">Health</option>
+                <option value="education">Education</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="widget-form-group">
+            <label for="new-camp-wallet" data-translate="lblCampaignWallet">Receiving Wallet Address *</label>
+            <input type="text" id="new-camp-wallet" placeholder="0x..." required>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="widget-form-group">
+              <label for="new-camp-deadline">Deadline *</label>
+              <input type="datetime-local" id="new-camp-deadline" required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+            </div>
+            <div class="widget-form-group">
+              <label for="new-camp-image">Campaign Banner URL</label>
+              <input type="text" id="new-camp-image" placeholder="images/campaigns/... or https://..." style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+            </div>
+          </div>
+
+          <div class="widget-form-group">
+            <label>Supported Networks & Tokens</label>
+            <div style="display:flex; gap:15px; flex-wrap:wrap; font-size:0.85rem; margin-top:5px;">
+              <label style="display:flex; align-items:center; gap:4px; font-weight:normal; width:auto;"><input type="checkbox" name="new-camp-tokens" value="USDT" checked> USDT</label>
+              <label style="display:flex; align-items:center; gap:4px; font-weight:normal; width:auto;"><input type="checkbox" name="new-camp-tokens" value="ETH" checked> ETH</label>
+              <label style="display:flex; align-items:center; gap:4px; font-weight:normal; width:auto;"><input type="checkbox" name="new-camp-tokens" value="BTC" checked> BTC</label>
+              <label style="display:flex; align-items:center; gap:4px; font-weight:normal; width:auto;"><input type="checkbox" name="new-camp-tokens" value="SOL"> SOL</label>
+              <label style="display:flex; align-items:center; gap:4px; font-weight:normal; width:auto;"><input type="checkbox" name="new-camp-tokens" value="BNB"> BNB</label>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="widget-form-group">
+              <label for="new-camp-desc-vi" data-translate="lblCampaignDesc">Campaign Description (Vietnamese) *</label>
+              <textarea id="new-camp-desc-vi" rows="3" placeholder="Enter campaign description in Vietnamese..." required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"></textarea>
+            </div>
+            <div class="widget-form-group">
+              <label for="new-camp-desc-en">Campaign Description (English) *</label>
+              <textarea id="new-camp-desc-en" rows="3" placeholder="Campaign detailed description (English)..." required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"></textarea>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="widget-form-group">
+              <label for="new-camp-why-vi">Why Donate (Vietnamese)</label>
+              <textarea id="new-camp-why-vi" rows="2" placeholder="Enter reasons to donate in Vietnamese..." style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"></textarea>
+            </div>
+            <div class="widget-form-group">
+              <label for="new-camp-why-en">Why Donate (English)</label>
+              <textarea id="new-camp-why-en" rows="2" placeholder="Why donate description (English)..." style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"></textarea>
+            </div>
+          </div>
+
+          <div style="text-align: right; margin-top: 15px;">
+            <button type="submit" class="primary-btn" data-translate="btnSaveCampaign">Publish Campaign</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Web3 Donation Confirmation Modal (Simulated blockchain confirmations) -->
+  <div class="modal-overlay" id="tx-confirm-modal" style="pointer-events: none;">
+    <div class="modal-content" style="max-width: 440px; pointer-events: auto;">
+      <div class="modal-body">
+        
+        <!-- Loading Block Confirmations -->
+        <div id="tx-loading-view" class="spinner-container">
+          <div class="spin-circle"></div>
+          <h2 id="tx-confirm-title" data-translate="txConfirmingTitle" style="margin-bottom: 0;">Confirming Transaction...</h2>
+          <div style="font-size: 1.4rem; font-weight: 800; color: var(--primary);">
+            Confirmations: <span id="tx-confirm-progress">0/3</span>
+          </div>
+          <p id="tx-confirm-desc" style="opacity: 0.8; font-size: 0.9rem; line-height: 1.4; text-align: center; max-width: 90%;" data-translate="txConfirmingDesc">
+            Sending transaction to the simulated blockchain network. Please sign in your wallet window.
+          </p>
+        </div>
+
+        <!-- Success View -->
+        <div id="tx-success-view" class="widget-success-box" style="display: none;">
+          <div class="widget-success-icon"><i class="fas fa-check"></i></div>
+          <h2 data-translate="txSuccessTitle" style="margin-bottom: 0;">Donation Successful!</h2>
+          <p data-translate="txSuccessDesc" style="opacity: 0.8; font-size: 0.9rem; line-height: 1.4;">
+            Transaction recorded in block. You can track the impact flow of your funds right now.
+          </p>
+          
+          <div class="widget-summary-box" style="text-align: left; width: 100%; word-break: break-all;">
+            <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px;" data-translate="txHashLabel">Transaction Hash (TxHash)</div>
+            <code id="success-tx-hash" style="color: var(--primary); font-size: 0.82rem; font-family: monospace;">0x...</code>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 15px;">
+            <button class="primary-btn" id="btn-track-tx-act" data-translate="btnTrackTransaction">Track Impact Flow</button>
+            <button class="secondary-btn" id="btn-download-receipt-act" data-translate="btnDownloadReceipt">Download Tax Receipt (PDF)</button>
+            <button class="secondary-btn" onclick="document.getElementById('tx-confirm-modal').style.display='none'" style="border-color: var(--border-color); color: var(--text-dark);">
+              <span data-translate="btnBack">Back</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Transaction Detail Inspector Modal (With flow tracking) -->
+  <div class="modal-overlay" id="tx-detail-modal">
+    <div class="modal-content" style="max-width: 600px;">
+      <i class="fas fa-times close-modal"></i>
+      <div class="modal-body" id="tx-detail-modal-content">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Smart Contract Code Viewer Modal -->
+  <div class="modal-overlay" id="contract-code-modal">
+    <div class="modal-content" style="max-width: 650px;">
+      <i class="fas fa-times close-modal" onclick="document.getElementById('contract-code-modal').style.display='none'"></i>
+      <div class="modal-body" style="padding: 30px 25px;">
+        <h2 style="margin-top: 0; color: var(--primary); font-family: var(--font-heading); display:flex; align-items:center; gap: 8px;">
+          <i class="fas fa-code" style="color: var(--accent-gold);"></i>
+          <span>GROUP 6Donation.sol</span>
+        </h2>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+          This Ethereum smart contract is written in Solidity to store campaigns and route donated funds directly to beneficiary charity wallets.
+        </p>
+        
+        <div style="background-color: var(--bg-ivory); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 15px; max-height: 380px; overflow-y: auto; font-family: monospace; font-size: 0.78rem; line-height: 1.5; color: #0f172a; text-align: left; white-space: pre;">
+<span style="color: #64748b;">// SPDX-License-Identifier: MIT</span>
+<span style="color: #113f3d; font-weight: 700;">pragma solidity</span> ^0.8.20;
+
+<span style="color: #0066cc; font-weight: 700;">import</span> <span style="color: #c5a880;">"@openzeppelin/contracts/access/Ownable.sol"</span>;
+<span style="color: #0066cc; font-weight: 700;">import</span> <span style="color: #c5a880;">"@chainlink/contracts/src/v0.8/interfaces/AggregatorV3Interface.sol"</span>;
+
+<span style="color: #113f3d; font-weight: 700;">contract</span> <span style="color: var(--primary);">GROUP6Donation</span> <span style="color: #113f3d; font-weight: 700;">is</span> Ownable {
+    <span style="color: #113f3d; font-weight: 700;">struct</span> <span style="color: #0066cc; font-weight: 700;">Campaign</span> {
+        <span style="color: #113f3d; font-weight: 700;">address payable</span> charityWallet;
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> targetUSD;
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> raisedUSD;
+        <span style="color: #113f3d; font-weight: 700;">bool</span> active;
+    }
+    
+    <span style="color: #113f3d; font-weight: 700;">mapping</span>(<span style="color: #113f3d; font-weight: 700;">string</span> => Campaign) <span style="color: #0066cc; font-weight: 700;">public</span> campaigns;
+    <span style="color: var(--primary); font-weight: 700;">AggregatorV3Interface</span> <span style="color: #0066cc; font-weight: 700;">internal</span> ethPriceFeed;
+
+    <span style="color: #113f3d; font-weight: 700;">event</span> <span style="color: var(--primary); font-weight: 700;">DonationReceived</span>(
+        <span style="color: #113f3d; font-weight: 700;">string</span> campaignId, 
+        <span style="color: #113f3d; font-weight: 700;">address indexed</span> donor, 
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> amountCrypto, 
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> amountUSD
+    );
+    
+    <span style="color: #113f3d; font-weight: 700;">constructor</span>(<span style="color: #113f3d; font-weight: 700;">address</span> _priceFeed) <span style="color: var(--primary); font-weight: 700;">Ownable</span>(msg.sender) {
+        ethPriceFeed = AggregatorV3Interface(_priceFeed);
+    }
+    
+    <span style="color: #113f3d; font-weight: 700;">function</span> <span style="color: #0066cc; font-weight: 700;">donate</span>(<span style="color: #113f3d; font-weight: 700;">string memory</span> _campaignId) <span style="color: #0066cc; font-weight: 700;">external payable</span> {
+        Campaign <span style="color: #113f3d; font-weight: 700;">storage</span> campaign = campaigns[_campaignId];
+        <span style="color: #0066cc; font-weight: 700;">require</span>(campaign.active, <span style="color: #c5a880;">"Campaign is not active"</span>);
+        <span style="color: #0066cc; font-weight: 700;">require</span>(msg.value > 0, <span style="color: #c5a880;">"Donation must be greater than 0"</span>);
+        
+        <span style="color: #113f3d; font-weight: 700;">uint256</span> usdValue = getUSDValue(msg.value);
+        campaign.raisedUSD += usdValue;
+        campaign.charityWallet.transfer(msg.value);
+        
+        <span style="color: #0066cc; font-weight: 700;">emit</span> DonationReceived(_campaignId, msg.sender, msg.value, usdValue);
+    }
+}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NGO REQUEST DISBURSEMENT MODAL -->
+  <div id="ngo-disburse-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="margin:0; font-family:var(--font-heading); color:var(--primary);" data-translate="ngoBtnDisburs">Request Disbursement</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <form id="ngo-disburse-form" style="display:flex; flex-direction:column; gap:15px; padding-top:15px;">
+        <div class="widget-form-group">
+          <label for="ngo-disburse-camp-select" data-translate="donateSelectCampaign">Choose a campaign to disburse</label>
+          <select id="ngo-disburse-camp-select" required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"></select>
+        </div>
+        <div class="widget-form-group">
+          <label for="ngo-disburse-amount" data-translate="ngoRequestAmount">Requested Amount (USD)</label>
+          <input type="number" id="ngo-disburse-amount" placeholder="e.g. 5000" min="1" required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+        </div>
+        <div class="widget-form-group">
+          <label for="ngo-disburse-purpose" data-translate="lblCampaignDesc">Detailed disbursement purpose</label>
+          <textarea id="ngo-disburse-purpose" rows="3" placeholder="..." required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color); resize:vertical;"></textarea>
+        </div>
+        <button type="submit" class="primary-btn" style="width: 100%;" data-translate="ngoBtnDisburs">Request Disbursement</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NGO EXPENSE PROOF MODAL -->
+  <div id="ngo-expense-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="margin:0; font-family:var(--font-heading); color:var(--primary);" data-translate="ngoBtnExpense">Submit Expense Proof</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <form id="ngo-expense-form" style="display:flex; flex-direction:column; gap:15px; padding-top:15px;">
+        <div class="widget-form-group">
+          <label for="ngo-expense-camp-select" data-translate="donateSelectCampaign">Choose a campaign to report expense</label>
+          <select id="ngo-expense-camp-select" required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);"></select>
+        </div>
+        <div class="widget-form-group">
+          <label for="ngo-expense-amount" data-translate="tblAmount">Amount</label>
+          <input type="number" id="ngo-expense-amount" placeholder="e.g. 1500" min="1" required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+        </div>
+        <div class="widget-form-group">
+          <label for="ngo-expense-desc">Description of expense *</label>
+          <input type="text" id="ngo-expense-desc" placeholder="e.g. Purchase 200 school uniforms" required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+        </div>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+          <div class="widget-form-group">
+            <label for="ngo-expense-partner">Partner Wallet (To) *</label>
+            <input type="text" id="ngo-expense-partner" placeholder="0x..." required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+          </div>
+          <div class="widget-form-group">
+            <label for="ngo-expense-txhash">TxHash Link (Blockchain) *</label>
+            <input type="text" id="ngo-expense-txhash" placeholder="0x..." required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+          </div>
+        </div>
+        <div class="widget-form-group">
+          <label for="ngo-expense-proof-file">Upload Receipt Image (File) *</label>
+          <input type="file" id="ngo-expense-proof-file" accept="image/*" style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color); background: var(--bg-gray);">
+          <div style="font-size:0.75rem; color:var(--text-muted); margin: 6px 0 4px 0; text-align:center;">- OR -</div>
+          <label for="ngo-expense-proof-url">Receipt Image Link (URL)</label>
+          <input type="text" id="ngo-expense-proof-url" placeholder="e.g. hoadon_aophao_3000usd.jpg" style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color);">
+        </div>
+        <button type="submit" class="primary-btn" style="width: 100%;" data-translate="ngoBtnExpense">Submit Expense Proof</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- NGO THANK YOU / UPDATE MODAL -->
+  <div id="ngo-thanks-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="margin:0; font-family:var(--font-heading); color:var(--primary);">Send Thank You & Updates</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <form id="ngo-thanks-form" style="display:flex; flex-direction:column; gap:15px; padding-top:15px;">
+        <div class="widget-form-group">
+          <label for="ngo-thanks-recipient">Recipient</label>
+          <input type="text" id="ngo-thanks-recipient" readonly style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color); background-color: var(--bg-gray-dark); color: var(--text-dark); font-weight:600;">
+        </div>
+        <div class="widget-form-group">
+          <label for="ngo-thanks-message">Message</label>
+          <textarea id="ngo-thanks-message" rows="4" placeholder="Thank the donor for supporting your campaign..." required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color); resize:vertical;"></textarea>
+        </div>
+        <button type="submit" class="primary-btn" style="width: 100%;">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- AUDITOR REJECTION REASON MODAL -->
+  <div id="auditor-reject-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-card" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 style="margin:0; font-family:var(--font-heading); color: var(--danger);">Reject Campaign</h3>
+        <button class="close-modal">&times;</button>
+      </div>
+      <form id="auditor-reject-form" style="display:flex; flex-direction:column; gap:15px; padding-top:15px;">
+        <input type="hidden" id="auditor-reject-camp-id">
+        <div class="widget-form-group">
+          <label for="auditor-reject-reason">Rejection Reason</label>
+          <textarea id="auditor-reject-reason" rows="4" placeholder="Provide a specific reason (e.g. missing KYC paperwork, incorrect receiving wallet)" required style="width:100%; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border-color); resize:vertical;"></textarea>
+        </div>
+        <button type="submit" class="primary-btn" style="width: 100%; background-color: var(--danger); border-color: var(--danger);">Confirm Rejection</button>
+      </form>
+    </div>
+  </div>
+
+  </div><!-- #app-container -->
+
+  <!-- Javascript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/explorer.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
